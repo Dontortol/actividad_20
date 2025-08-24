@@ -1,7 +1,7 @@
 class Employee:
     def __init__(self, name, position, e_code, salary=0):
         self.name = name
-        self._position = position
+        self.position = position
         self.__salary = salary
         self.__e_code = e_code
 
@@ -33,3 +33,40 @@ class Employee:
             print(f"El salario del empleado: {self.name} es de {self.salary}")
         else:
             print("Debe ser un salario positivo, no sea tacaño")
+
+class Department:
+    def __init__(self, d_name, d_code, employees):
+        self.d_name = d_name
+        self.__d_code = d_code
+        self.__employees = employees
+
+    @property
+    def d_code(self):
+        return self.__d_code
+
+    @d_code.setter
+    def d_code(self, new_d_code):
+        if len(str(new_d_code)) == 6:
+            self.__d_code += new_d_code
+            print("Se ha creado el codigo de la empresa")
+        else:
+            print("El codigo debe tener 6 digitos")
+
+    @property
+    def employees(self):
+        return self.__employees
+
+    @employees.setter
+    def employees(self, new_employees):
+        if new_employees > 0:
+            self.__employees = new_employees
+            print("Se ha agregado los empleados")
+        else:
+            print("Debe ser un numero mayor a cero")
+
+class Company:
+    def __init__(self, c_name, c_code, departments):
+        self.c_name = c_name
+        self.__c_code = c_code
+        self.__departments = departments
+
