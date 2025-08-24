@@ -70,3 +70,27 @@ class Company:
         self.__c_code = c_code
         self.__departments = departments
 
+    @property
+    def c_code(self):
+        return self.__c_code
+
+    @c_code.setter
+    def c_code(self, new_c_code):
+        if len(str(new_c_code)) == 6:
+            self.__c_code = new_c_code
+            print("Se ha registrado el codigo")
+        else:
+            print("El codigo debe tener 6 digitos")
+
+    @property
+    def departments(self):
+        return self.__departments
+    @departments.setter
+    def departments(self, new_departments):
+        if new_departments > 0:
+            self.__departments += new_departments
+            print("Se ha agregado los departamentos")
+        else:
+            print("Debe ser un numero mayor a cero")
+
+
